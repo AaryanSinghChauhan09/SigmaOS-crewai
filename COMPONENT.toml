@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-crewai"
+version = "0.1.0"
+category = "tools"
+description = "CrewAI multi-agent orchestration for SigmaOS"
