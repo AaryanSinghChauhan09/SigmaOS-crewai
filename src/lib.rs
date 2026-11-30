@@ -94,4 +94,60 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(ComponentError::NotFound(_))));
     }
+
+    #[test]
+    fn test_invalid_empty_id() {
+        // Arrange / Act
+        let result = ComponentEntry::new("", "Empty ID");
+        // Assert
+        assert!(matches!(result, Err(ComponentError::InvalidConfig(_))));
+    }
+
+    #[test]
+    fn test_initial_state_pending() {
+        // Arrange / Act
+        let e = ComponentEntry::new("entry", "Test").unwrap();
+        // Assert
+        assert_eq!(e.state, EntryState::Pending);
+    }
+
+    #[test]
+    fn test_state_transitions() {
+        // Arrange
+        let mut e = ComponentEntry::new("entry", "Test").unwrap();
+        // Act
+        e.activate();
+        // Assert
+        assert_eq!(e.state, EntryState::Active);
+        // Act
+        e.deactivate();
+        // Assert
+        assert_eq!(e.state, EntryState::Inactive);
+    }
+
+    #[test]
+    fn test_add_metadata() {
+        // Arrange
+        let mut e = ComponentEntry::new("entry", "Test").unwrap();
+        // Act
+        e.add_meta("key", "value");
+        e.add_meta("key2", "value2");
+        // Assert
+        assert_eq!(e.metadata.len(), 2);
+    }
+
+    #[test]
+    fn test_multiple_entries() {
+        // Arrange
+        let mut mgr = ComponentManager::new();
+        let e1 = ComponentEntry::new("entry-1", "Entry One").unwrap();
+        let e2 = ComponentEntry::new("entry-2", "Entry Two").unwrap();
+        let e3 = ComponentEntry::new("entry-3", "Entry Three").unwrap();
+        // Act
+        mgr.add(e1).unwrap();
+        mgr.add(e2).unwrap();
+        mgr.add(e3).unwrap();
+        // Assert
+        assert_eq!(mgr.count(), 3);
+    }
 }
