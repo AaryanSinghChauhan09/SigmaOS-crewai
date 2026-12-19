@@ -1,6 +1,6 @@
 ---
 name: sigmaos-crewai-maintenance
-description: Maintain SigmaOS-crewai (system): CrewAI multi-agent orchestration for SigmaOS
+description: "Maintain SigmaOS-crewai (system): CrewAI multi-agent orchestration for SigmaOS"
 ---
 
 # SigmaOS-crewai Maintenance & Parity Skill
